@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método BSC - Gestão Estratégica (Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        metodobsc: {
+                            navy: '#0A192F',
+                            navyLight: '#172A45',
+                            gold: '#D4AF37',
+                            goldHover: '#B59226',
+                            royal: '#1E40AF',
+                            lightBg: '#F3F4F6'
+                        },
+                        brand: {
+                            50: '#F4F7FF',
+                            100: '#E4ECFF',
+                            500: '#0A192F',
+                            600: '#172A45',
+                            700: '#061020',
+                            accent: '#D4AF37'
+                        }
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-outfit min-h-screen flex flex-col antialiased animate-fade-in">
+
+    <div class="md:hidden flex items-center justify-between p-4 bg-metodobsc-navy text-white border-b border-slate-700 no-print">
+        <span class="text-lg font-bold text-metodobsc-gold">MÉTODO BSC Estratégia</span>
+        <button id="sidebarToggle" class="p-2 text-white rounded-lg hover:bg-slate-800">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-metodobsc-navy text-white border-r border-slate-800 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between no-print">
+        <div class="flex flex-col h-full">
+            <div class="h-16 flex items-center px-6 border-b border-slate-800 shrink-0">
+                <i class="fas fa-chart-line text-metodobsc-gold text-2xl mr-3"></i>
+                <h1 class="text-xl font-bold tracking-wide text-white">MÉTODO <span class="text-metodobsc-gold">BSC</span></h1>
+            </div>
+            <nav class="p-4 space-y-4 flex-1 overflow-y-auto custom-sidebar-scrollbar">
+                <div class="space-y-1">
+                    <span class="px-3 text-[10px] font-bold text-metodobsc-gold uppercase tracking-wider block">Início</span>
+                    <a href="../../index.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-home w-4 mr-2.5 text-metodobsc-gold"></i> Página Inicial
+                    </a>
+                    <a href="../dashboard/index.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-chart-pie w-4 mr-2.5 text-metodobsc-gold"></i> Painel Estratégico
+                    </a>
+                    <a href="../estrategia/mapa_estrategico.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-project-diagram w-4 mr-2.5 text-slate-400"></i> Mapa Estratégico
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60 admin-only">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Estrutura Organizacional</span>
+                    <a href="../cadastros/setores.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-building w-4 mr-2.5 text-slate-400"></i> Setores
+                    </a>
+                    <a href="../cadastros/usuarios.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-user-tie w-4 mr-2.5 text-slate-400"></i> Gestores/Responsáveis
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Monitoramento Estratégico</span>
+                    <a href="../dashboard/tempestividade.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-clock w-4 mr-2.5 text-slate-400"></i> Desempenho dos Indicadores
+                    </a>
+                    <a href="../dashboard/desempenho_planos.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tasks w-4 mr-2.5 text-metodobsc-gold"></i> Desempenho dos Planos
+                    </a>
+                    <a href="../dashboard/serie_historica.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-history w-4 mr-2.5 text-slate-400"></i> Série Histórica
+                    </a>
+                    <a href="../dashboard/pontos_atencao.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-exclamation-triangle w-4 mr-2.5 text-slate-400"></i> Pontos de Atenção
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Execução</span>
+                    <a href="../cadastros/planos_acao.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tasks w-4 mr-2.5 text-slate-400"></i> Planos de Ação 5W2H
+                    </a>
+                    <a href="../relatorios/exportar.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-file-export w-4 mr-2.5 text-slate-400"></i> Central de Exportação
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Configuração Estratégica</span>
+                    <a href="../cadastros/perspectivas.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-layer-group w-4 mr-2.5 text-slate-400"></i> Perspectivas BSC
+                    </a>
+                    <a href="../cadastros/objetivos.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-bullseye w-4 mr-2.5 text-slate-400"></i> Objetivos Estratégicos
+                    </a>
+                    <a href="../cadastros/indicadores.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tachometer-alt w-4 mr-2.5 text-slate-400"></i> Indicadores
+                    </a>
+                    <a href="../cadastros/metas.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-crosshairs w-4 mr-2.5 text-slate-400"></i> Metas
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60 admin-only">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Administração</span>
+                    <a href="../cadastros/usuarios.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-users w-4 mr-2.5 text-slate-400"></i> Usuários
+                    </a>
+                    <a href="../cadastros/perfis_permissoes.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-user-shield w-4 mr-2.5 text-slate-400"></i> Perfis/Permissões
+                    </a>
+                </div>
+                <div class="pt-2 border-t border-slate-800/80">
+                    <a href="../auth/login.html" class="flex items-center px-3 py-2 text-xs font-medium text-rose-400 rounded-lg hover:bg-rose-950/40 transition">
+                        <i class="fas fa-sign-out-alt w-4 mr-2.5"></i> Sair do Sistema
+                    </a>
+                </div>
+            </nav>
+            <div class="p-4 border-t border-slate-800/50 shrink-0">
+                <span class="text-[10px] text-slate-500 block text-center uppercase tracking-widest font-semibold">Gestão Estratégica MÉTODO BSC</span>
+            </div>
+        </div>
+    </aside>
+    <div class="flex-1 flex flex-col md:pl-64 min-w-0">
+        <header class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-6 sticky top-0 z-30 no-print">
+            <div class="flex items-center space-x-4">
+                <span class="text-sm font-bold text-metodobsc-navy dark:text-metodobsc-gold uppercase tracking-wider">Método Consultoria (MÉTODO BSC)</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition" title="Alternar Tema">
+                    <i id="themeIcon" class="fas fa-sun text-metodobsc-gold"></i>
+                </button>
+                <a href="../dashboard/aprovacoes.html" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 relative admin-only" title="Aprovações Pendentes">
+                    <i class="fas fa-bell text-slate-600 dark:text-slate-300"></i>
+                    <span id="headerNotifBadge" class="absolute top-1 right-1 flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                </a>
+                <a href="../auth/perfil.html" class="flex items-center space-x-3 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                    <div id="headerUserInitials" class="h-8 w-8 rounded-full bg-metodobsc-navy text-metodobsc-gold flex items-center justify-center font-bold text-xs border border-metodobsc-gold">DR</div>
+                    <span id="headerUserName" class="text-sm font-medium text-slate-700 dark:text-slate-200 hidden sm:inline">Dra. Helena Vasconcelos</span>
+                </a>
+            </div>
+        </header>
+        <main class="flex-1 p-6 max-w-7xl w-full mx-auto">
+            <div id="flashContainer"></div>
+
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Indicadores Estratégicos</h2>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md border border-slate-200 dark:border-slate-700 admin-only">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4">Novo Indicador</h3>
+        <form onsubmit="criarIndicadorDemo(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Nome do Indicador *</label>
+                <input type="text" id="novoIndNome" required class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Objetivo Estratégico *</label>
+                <select id="novoIndObj" required class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm"></select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Setor Responsável *</label>
+                <select id="novoIndSetor" required class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm"></select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Unidade *</label>
+                <select id="novoIndUnid" required class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm">
+                    <option value="R$">R$</option>
+                    <option value="%">%</option>
+                    <option value="Unid">Unid</option>
+                    <option value="Horas">Horas</option>
+                    <option value="Quantidade">Quantidade</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Periodicidade *</label>
+                <select id="novoIndPer" class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm">
+                    <option value="Mensal">Mensal</option>
+                    <option value="Trimestral">Trimestral</option>
+                    <option value="Semestral">Semestral</option>
+                    <option value="Anual">Anual</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Polaridade *</label>
+                <select id="novoIndPol" required class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm">
+                    <option value="maior_melhor">Quanto Maior, Melhor</option>
+                    <option value="menor_melhor">Quanto Menor, Melhor</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Meta Padrão *</label>
+                <input type="text" id="novoIndMeta" required placeholder="Ex: 100,00" class="mask-decimal w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm">
+            </div>
+            <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Descrição</label>
+                <input type="text" id="novoIndDesc" placeholder="Memória de cálculo ou observação..." class="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 text-sm">
+            </div>
+            <div class="md:col-span-3">
+                <button type="submit" class="px-5 py-2.5 bg-metodobsc-gold hover:bg-metodobsc-goldHover text-metodobsc-navy text-xs font-bold rounded-lg shadow transition">
+                    <i class="fas fa-plus mr-1"></i> Salvar Indicador
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-700 font-bold text-slate-800 dark:text-white flex items-center justify-between">
+            <span>Indicadores Disponíveis</span>
+            <span id="totalIndBadge" class="text-xs font-medium text-slate-500 dark:text-slate-400">Total: 0</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 dark:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase">
+                    <tr>
+                        <th class="p-3">Setor</th>
+                        <th class="p-3">Indicador / Polaridade</th>
+                        <th class="p-3">Meta Padrão</th>
+                        <th class="p-3">Periodicidade</th>
+                        <th class="p-3 text-center">Registros da Competência</th>
+                        <th class="p-3 text-center">Ações de Gestão</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyIndicadores" class="divide-y divide-slate-200 dark:divide-slate-700 text-sm"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Matriz de Lançamentos -->
+<div id="modalMatrizLancamentos" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-md flex items-start justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 my-8">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4 mb-4">
+            <div>
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white" id="matriz_titulo">Tabela de Lançamentos de Resultados</h3>
+                <p class="text-xs text-metodobsc-gold font-bold uppercase tracking-wider" id="matriz_subtitulo">Carregando...</p>
+            </div>
+            <button onclick="fecharMatrizLancamentos()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-3xl font-bold">&times;</button>
+        </div>
+        <form onsubmit="salvarMatrizDemo(event)" class="space-y-4">
+            <input type="hidden" id="matriz_ind_id">
+            <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 text-xs font-semibold uppercase">
+                        <tr>
+                            <th class="p-3 w-1/4">Data (Competência)</th>
+                            <th class="p-3 w-1/4">Valor Realizado</th>
+                            <th class="p-3 w-1/3">Observação / Justificativa</th>
+                            <th class="p-3 text-center w-1/6">Status / Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700" id="matriz_tbody"></tbody>
+                </table>
+            </div>
+            <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-700/30 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                <button type="button" onclick="adicionarLinhaMatriz()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1">
+                    <i class="fas fa-plus"></i> Adicionar Nova Competência
+                </button>
+                <div class="text-xs text-slate-500 italic">Perfis Admin/Gestor aprovam automaticamente; Coordenador envia para aprovação.</div>
+            </div>
+            <div class="flex justify-end space-x-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+                <button type="button" onclick="fecharMatrizLancamentos()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-700 dark:text-slate-200 rounded-lg text-sm font-semibold">Fechar</button>
+                <button type="submit" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-bold shadow-md flex items-center gap-2">
+                    <i class="fas fa-save"></i> Salvar Matriz de Resultados
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+        </main>
+    </div>
+    <script src="../../assets/js/demo-data.js"></script>
+    <script src="../../assets/js/demo-engine.js"></script>
+    <script src="../../assets/js/main.js"></script>
+
+    <script src="../../assets/js/indicadores.js"></script>
+    <script>
+    function renderIndicadores() {
+        const db = DemoEngine.loadDB();
+        document.getElementById("novoIndObj").innerHTML = db.objetivos.map(o => `<option value="${o.id}">${o.nome}</option>`).join("");
+        document.getElementById("novoIndSetor").innerHTML = db.setores.filter(s=>s.ativo).map(s => `<option value="${s.id}">${s.nome}</option>`).join("");
+        document.getElementById("totalIndBadge").textContent = `Total: ${db.indicadores.length}`;
+
+        const isAdmin = ["admin", "gestor"].includes(db.sessaoAtual.usuario_perfil);
+        document.getElementById("tbodyIndicadores").innerHTML = db.indicadores.map(i => {
+            const setor = db.setores.find(s => s.id === i.setor_id);
+            const polBadge = i.polaridade === "menor_melhor"
+                ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Quanto Menor, Melhor</span>'
+                : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300">Quanto Maior, Melhor</span>';
+            const metaStr = (i.unidade_medida === 'R$' ? 'R$ ' : '') + DemoEngine.formatBR(i.meta_padrao) + (i.unidade_medida !== 'R$' ? ' ' + i.unidade_medida : '');
+            return `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition">
+                    <td class="p-3 text-xs">${setor ? setor.nome : 'N/I'}</td>
+                    <td class="p-3">
+                        <div class="font-semibold text-slate-800 dark:text-white">${i.nome}</div>
+                        ${polBadge}
+                    </td>
+                    <td class="p-3 font-mono font-bold text-slate-700 dark:text-slate-300">${metaStr}</td>
+                    <td class="p-3 font-semibold text-metodobsc-gold text-xs">${i.periodicidade}</td>
+                    <td class="p-3 text-center">
+                        <button onclick="abrirMatrizLancamentos(${i.id})" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow transition inline-flex items-center gap-2">
+                            <i class="fas fa-table"></i> Lançar Apurações
+                        </button>
+                    </td>
+                    <td class="p-3 text-center">
+                        <div class="flex items-center justify-center space-x-2">
+                            <a href="ficha_indicador.html?id=${i.id}" title="Visualizar Ficha" class="p-2 text-sky-600 hover:text-sky-800 dark:text-sky-400 bg-sky-50 dark:bg-slate-700 rounded transition">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            ${isAdmin ? `
+                                <button onclick="excluirIndDemo(${i.id})" class="p-2 text-rose-600 bg-rose-50 dark:bg-slate-700 rounded transition" title="Excluir">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function criarIndicadorDemo(e) {
+        e.preventDefault();
+        const db = DemoEngine.loadDB();
+        db.indicadores.push({
+            id: DemoEngine.nextId(db.indicadores),
+            nome: document.getElementById("novoIndNome").value.trim(),
+            objetivo_id: Number(document.getElementById("novoIndObj").value),
+            setor_id: Number(document.getElementById("novoIndSetor").value),
+            unidade_medida: document.getElementById("novoIndUnid").value,
+            periodicidade: document.getElementById("novoIndPer").value,
+            polaridade: document.getElementById("novoIndPol").value,
+            meta_padrao: DemoEngine.parseDecimalBR(document.getElementById("novoIndMeta").value),
+            descricao: document.getElementById("novoIndDesc").value.trim()
+        });
+        DemoEngine.saveDB(db);
+        e.target.reset();
+        DemoEngine.showToast("Indicador estratégico cadastrado!", "success");
+        renderIndicadores();
+    }
+
+    function excluirIndDemo(id) {
+        if (!confirm("Deseja excluir este indicador permanentemente?")) return;
+        const db = DemoEngine.loadDB();
+        db.indicadores = db.indicadores.filter(x => x.id !== id);
+        DemoEngine.saveDB(db);
+        DemoEngine.showToast("Indicador removido.", "warning");
+        renderIndicadores();
+    }
+
+    function abrirMatrizLancamentos(idInd) {
+        const db = DemoEngine.loadDB();
+        const ind = db.indicadores.find(i => i.id === idInd);
+        if (!ind) return;
+        document.getElementById("matriz_ind_id").value = ind.id;
+        document.getElementById("matriz_titulo").textContent = ind.nome;
+        document.getElementById("matriz_subtitulo").textContent = `Meta Padrão: ${DemoEngine.formatBR(ind.meta_padrao)} ${ind.unidade_medida} | Ciclo: ${ind.periodicidade}`;
+        const tbody = document.getElementById("matriz_tbody");
+        tbody.innerHTML = "";
+
+        const aps = db.apuracoes.filter(a => a.indicador_id === ind.id).sort((a,b) => a.data_referencia.localeCompare(b.data_referencia));
+        if (!aps.length) {
+            adicionarLinhaMatriz();
+        } else {
+            aps.forEach(lanc => {
+                const stColor = lanc.status_aprovacao === 'aprovado' ? 'text-emerald-500' : (lanc.status_aprovacao === 'rejeitado' ? 'text-rose-500' : 'text-amber-500');
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="p-2"><input type="date" name="data_ref" value="${lanc.data_referencia}" required class="w-full px-2 py-1.5 text-xs rounded border dark:border-slate-600 dark:bg-slate-700"></td>
+                    <td class="p-2"><input type="text" name="val_real" value="${String(lanc.valor_realizado).replace('.', ',')}" required class="w-full px-2 py-1.5 text-xs rounded border dark:border-slate-600 dark:bg-slate-700"></td>
+                    <td class="p-2"><input type="text" name="obs" value="${lanc.observacao || ''}" class="w-full px-2 py-1.5 text-xs rounded border dark:border-slate-600 dark:bg-slate-700"></td>
+                    <td class="p-2 text-center text-xs font-bold ${stColor}">${lanc.status_aprovacao.toUpperCase()}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        document.getElementById("modalMatrizLancamentos").classList.remove("hidden");
+    }
+
+    function fecharMatrizLancamentos() {
+        document.getElementById("modalMatrizLancamentos").classList.add("hidden");
+    }
+
+    function adicionarLinhaMatriz() {
+        const tbody = document.getElementById("matriz_tbody");
+        const tr = document.createElement("tr");
+        tr.className = "bg-sky-50 dark:bg-sky-900/20";
+        tr.innerHTML = `
+            <td class="p-2"><input type="date" name="data_ref" required class="w-full px-2 py-1.5 text-xs rounded border border-sky-400 dark:bg-slate-700"></td>
+            <td class="p-2"><input type="text" name="val_real" placeholder="0,00" required class="w-full px-2 py-1.5 text-xs rounded border border-sky-400 dark:bg-slate-700"></td>
+            <td class="p-2"><input type="text" name="obs" placeholder="Novo lançamento..." class="w-full px-2 py-1.5 text-xs rounded border border-sky-400 dark:bg-slate-700"></td>
+            <td class="p-2 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700"><i class="fas fa-times-circle text-lg"></i></button></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    function salvarMatrizDemo(e) {
+        e.preventDefault();
+        const db = DemoEngine.loadDB();
+        const indId = Number(document.getElementById("matriz_ind_id").value);
+        const perfil = db.sessaoAtual.usuario_perfil;
+        const rows = document.querySelectorAll("#matriz_tbody tr");
+
+        rows.forEach(tr => {
+            const d = tr.querySelector('input[name="data_ref"]').value;
+            const v = DemoEngine.parseDecimalBR(tr.querySelector('input[name="val_real"]').value);
+            const o = tr.querySelector('input[name="obs"]').value.trim();
+            if (!d) return;
+
+            const existente = db.apuracoes.find(a => a.indicador_id === indId && a.data_referencia === d);
+            if (existente) {
+                existente.valor_realizado = v;
+                existente.observacao = o;
+                existente.status_aprovacao = ["admin", "gestor"].includes(perfil) ? "aprovado" : "pendente";
+            } else {
+                db.apuracoes.push({
+                    id: DemoEngine.nextId(db.apuracoes),
+                    indicador_id: indId,
+                    coordenador_id: db.sessaoAtual.usuario_id,
+                    data_referencia: d,
+                    valor_realizado: v,
+                    observacao: o,
+                    status_aprovacao: ["admin", "gestor"].includes(perfil) ? "aprovado" : "pendente",
+                    justificativa_gestor: ""
+                });
+            }
+        });
+
+        DemoEngine.saveDB(db);
+        fecharMatrizLancamentos();
+        DemoEngine.showToast(
+            ["admin", "gestor"].includes(perfil)
+                ? "Matriz salva e homologada imediatamente!"
+                : "Lançamentos enviados para a Central de Aprovações!",
+            "success"
+        );
+    }
+
+    document.addEventListener("DOMContentLoaded", renderIndicadores);
+    </script>
+</body>
+</html>

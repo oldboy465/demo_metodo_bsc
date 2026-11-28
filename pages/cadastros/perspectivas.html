@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método BSC - Gestão Estratégica (Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        metodobsc: {
+                            navy: '#0A192F',
+                            navyLight: '#172A45',
+                            gold: '#D4AF37',
+                            goldHover: '#B59226',
+                            royal: '#1E40AF',
+                            lightBg: '#F3F4F6'
+                        },
+                        brand: {
+                            50: '#F4F7FF',
+                            100: '#E4ECFF',
+                            500: '#0A192F',
+                            600: '#172A45',
+                            700: '#061020',
+                            accent: '#D4AF37'
+                        }
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-outfit min-h-screen flex flex-col antialiased animate-fade-in">
+
+    <div class="md:hidden flex items-center justify-between p-4 bg-metodobsc-navy text-white border-b border-slate-700 no-print">
+        <span class="text-lg font-bold text-metodobsc-gold">MÉTODO BSC Estratégia</span>
+        <button id="sidebarToggle" class="p-2 text-white rounded-lg hover:bg-slate-800">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-metodobsc-navy text-white border-r border-slate-800 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between no-print">
+        <div class="flex flex-col h-full">
+            <div class="h-16 flex items-center px-6 border-b border-slate-800 shrink-0">
+                <i class="fas fa-chart-line text-metodobsc-gold text-2xl mr-3"></i>
+                <h1 class="text-xl font-bold tracking-wide text-white">MÉTODO <span class="text-metodobsc-gold">BSC</span></h1>
+            </div>
+            <nav class="p-4 space-y-4 flex-1 overflow-y-auto custom-sidebar-scrollbar">
+                <div class="space-y-1">
+                    <span class="px-3 text-[10px] font-bold text-metodobsc-gold uppercase tracking-wider block">Início</span>
+                    <a href="../../index.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-home w-4 mr-2.5 text-metodobsc-gold"></i> Página Inicial
+                    </a>
+                    <a href="../dashboard/index.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-chart-pie w-4 mr-2.5 text-metodobsc-gold"></i> Painel Estratégico
+                    </a>
+                    <a href="../estrategia/mapa_estrategico.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-project-diagram w-4 mr-2.5 text-slate-400"></i> Mapa Estratégico
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60 admin-only">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Estrutura Organizacional</span>
+                    <a href="../cadastros/setores.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-building w-4 mr-2.5 text-slate-400"></i> Setores
+                    </a>
+                    <a href="../cadastros/usuarios.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-user-tie w-4 mr-2.5 text-slate-400"></i> Gestores/Responsáveis
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Monitoramento Estratégico</span>
+                    <a href="../dashboard/tempestividade.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-clock w-4 mr-2.5 text-slate-400"></i> Desempenho dos Indicadores
+                    </a>
+                    <a href="../dashboard/desempenho_planos.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tasks w-4 mr-2.5 text-metodobsc-gold"></i> Desempenho dos Planos
+                    </a>
+                    <a href="../dashboard/serie_historica.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-history w-4 mr-2.5 text-slate-400"></i> Série Histórica
+                    </a>
+                    <a href="../dashboard/pontos_atencao.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-exclamation-triangle w-4 mr-2.5 text-slate-400"></i> Pontos de Atenção
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Execução</span>
+                    <a href="../cadastros/planos_acao.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tasks w-4 mr-2.5 text-slate-400"></i> Planos de Ação 5W2H
+                    </a>
+                    <a href="../relatorios/exportar.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-file-export w-4 mr-2.5 text-slate-400"></i> Central de Exportação
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Configuração Estratégica</span>
+                    <a href="../cadastros/perspectivas.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-layer-group w-4 mr-2.5 text-slate-400"></i> Perspectivas BSC
+                    </a>
+                    <a href="../cadastros/objetivos.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-bullseye w-4 mr-2.5 text-slate-400"></i> Objetivos Estratégicos
+                    </a>
+                    <a href="../cadastros/indicadores.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tachometer-alt w-4 mr-2.5 text-slate-400"></i> Indicadores
+                    </a>
+                    <a href="../cadastros/metas.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-crosshairs w-4 mr-2.5 text-slate-400"></i> Metas
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60 admin-only">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Administração</span>
+                    <a href="../cadastros/usuarios.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-users w-4 mr-2.5 text-slate-400"></i> Usuários
+                    </a>
+                    <a href="../cadastros/perfis_permissoes.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-user-shield w-4 mr-2.5 text-slate-400"></i> Perfis/Permissões
+                    </a>
+                </div>
+                <div class="pt-2 border-t border-slate-800/80">
+                    <a href="../auth/login.html" class="flex items-center px-3 py-2 text-xs font-medium text-rose-400 rounded-lg hover:bg-rose-950/40 transition">
+                        <i class="fas fa-sign-out-alt w-4 mr-2.5"></i> Sair do Sistema
+                    </a>
+                </div>
+            </nav>
+            <div class="p-4 border-t border-slate-800/50 shrink-0">
+                <span class="text-[10px] text-slate-500 block text-center uppercase tracking-widest font-semibold">Gestão Estratégica MÉTODO BSC</span>
+            </div>
+        </div>
+    </aside>
+    <div class="flex-1 flex flex-col md:pl-64 min-w-0">
+        <header class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-6 sticky top-0 z-30 no-print">
+            <div class="flex items-center space-x-4">
+                <span class="text-sm font-bold text-metodobsc-navy dark:text-metodobsc-gold uppercase tracking-wider">Método Consultoria (MÉTODO BSC)</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition" title="Alternar Tema">
+                    <i id="themeIcon" class="fas fa-sun text-metodobsc-gold"></i>
+                </button>
+                <a href="../dashboard/aprovacoes.html" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 relative admin-only" title="Aprovações Pendentes">
+                    <i class="fas fa-bell text-slate-600 dark:text-slate-300"></i>
+                    <span id="headerNotifBadge" class="absolute top-1 right-1 flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                </a>
+                <a href="../auth/perfil.html" class="flex items-center space-x-3 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                    <div id="headerUserInitials" class="h-8 w-8 rounded-full bg-metodobsc-navy text-metodobsc-gold flex items-center justify-center font-bold text-xs border border-metodobsc-gold">DR</div>
+                    <span id="headerUserName" class="text-sm font-medium text-slate-700 dark:text-slate-200 hidden sm:inline">Dra. Helena Vasconcelos</span>
+                </a>
+            </div>
+        </header>
+        <main class="flex-1 p-6 max-w-7xl w-full mx-auto">
+            <div id="flashContainer"></div>
+
+<div class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Perspectivas BSC</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Estrutura multidimensional do Balanced Scorecard</p>
+        </div>
+        <a href="objetivos.html" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-metodobsc-gold hover:bg-metodobsc-goldHover text-metodobsc-navy font-bold text-xs shadow transition">
+            <i class="fas fa-bullseye mr-2"></i> Ir para Objetivos Estratégicos
+        </a>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4 admin-only">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-3">Nova Perspectiva BSC</h3>
+        <form onsubmit="criarPerspectivaDemo(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Nome da Perspectiva *</label>
+                    <input type="text" id="novaPerspNome" required placeholder="Ex: Inovação & Sustentabilidade" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Ordem de Exibição</label>
+                    <input type="number" id="novaPerspOrdem" value="5" min="1" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white text-sm">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Descrição Analítica</label>
+                <textarea id="novaPerspDesc" rows="2" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white text-sm"></textarea>
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" class="px-6 py-2.5 bg-metodobsc-navy hover:bg-metodobsc-navyLight text-metodobsc-gold border border-metodobsc-gold/30 font-bold rounded-lg text-sm shadow transition">
+                    <i class="fas fa-plus mr-2"></i> Salvar Perspectiva
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-slate-800 dark:text-white">Estrutura de Perspectivas Mapeadas</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                <thead class="bg-slate-50 dark:bg-slate-700/50 text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
+                    <tr>
+                        <th class="px-6 py-3">Ordem</th>
+                        <th class="px-6 py-3">Perspectiva</th>
+                        <th class="px-6 py-3">Descrição</th>
+                        <th class="px-6 py-3">Status</th>
+                        <th class="px-6 py-3 text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyPerspectivas" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="modalEditPerspectiva" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Editar Perspectiva</h3>
+            <button onclick="closeEditPerspectivaModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+        </div>
+        <form onsubmit="salvarEdicaoPersp(event)" class="space-y-4">
+            <input type="hidden" id="edit_persp_id">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Nome da Perspectiva</label>
+                    <input type="text" id="edit_persp_nome" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Ordem</label>
+                    <input type="number" id="edit_persp_ordem" min="1" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white text-sm">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Descrição Analítica</label>
+                <textarea id="edit_persp_desc" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white text-sm"></textarea>
+            </div>
+            <div class="flex justify-end space-x-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+                <button type="button" onclick="closeEditPerspectivaModal()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 bg-metodobsc-gold text-metodobsc-navy font-bold rounded-lg text-xs">Atualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+        </main>
+    </div>
+    <script src="../../assets/js/demo-data.js"></script>
+    <script src="../../assets/js/demo-engine.js"></script>
+    <script src="../../assets/js/main.js"></script>
+
+<script>
+function renderPerspectivas() {
+    const db = DemoEngine.loadDB();
+    const lista = [...db.perspectivas].sort((a,b) => a.ordem - b.ordem);
+    const isAdmin = ["admin", "gestor"].includes(db.sessaoAtual.usuario_perfil);
+    document.getElementById("tbodyPerspectivas").innerHTML = lista.map(p => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+            <td class="px-6 py-4 font-bold text-metodobsc-gold">#${p.ordem}</td>
+            <td class="px-6 py-4 font-bold text-slate-800 dark:text-white">${p.nome}</td>
+            <td class="px-6 py-4 text-xs">${p.descricao || '--'}</td>
+            <td class="px-6 py-4">
+                ${p.ativo
+                    ? '<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-300">Ativa</span>'
+                    : '<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300">Inativa</span>'}
+            </td>
+            <td class="px-6 py-4 text-right space-x-2">
+                ${isAdmin ? `
+                    <button onclick="openEditPersp(${p.id})" class="text-metodobsc-gold hover:underline text-xs font-semibold">Editar</button>
+                    <button onclick="togglePersp(${p.id})" class="text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${p.ativo ? 'Desativar' : 'Ativar'}</button>
+                    <button onclick="excluirPersp(${p.id})" class="text-rose-500 hover:underline text-xs font-semibold">Excluir</button>
+                ` : '<span class="text-xs text-slate-400">Somente leitura</span>'}
+            </td>
+        </tr>
+    `).join("");
+}
+
+function criarPerspectivaDemo(e) {
+    e.preventDefault();
+    const db = DemoEngine.loadDB();
+    db.perspectivas.push({
+        id: DemoEngine.nextId(db.perspectivas),
+        nome: document.getElementById("novaPerspNome").value.trim(),
+        ordem: Number(document.getElementById("novaPerspOrdem").value) || 1,
+        descricao: document.getElementById("novaPerspDesc").value.trim(),
+        ativo: true
+    });
+    DemoEngine.saveDB(db);
+    e.target.reset();
+    DemoEngine.showToast("Perspectiva BSC cadastrada com sucesso!", "success");
+    renderPerspectivas();
+}
+
+function openEditPersp(id) {
+    const db = DemoEngine.loadDB();
+    const p = db.perspectivas.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("edit_persp_id").value = p.id;
+    document.getElementById("edit_persp_nome").value = p.nome;
+    document.getElementById("edit_persp_ordem").value = p.ordem;
+    document.getElementById("edit_persp_desc").value = p.descricao || "";
+    document.getElementById("modalEditPerspectiva").classList.remove("hidden");
+}
+function closeEditPerspectivaModal() { document.getElementById("modalEditPerspectiva").classList.add("hidden"); }
+
+function salvarEdicaoPersp(e) {
+    e.preventDefault();
+    const db = DemoEngine.loadDB();
+    const id = Number(document.getElementById("edit_persp_id").value);
+    const p = db.perspectivas.find(x => x.id === id);
+    if (p) {
+        p.nome = document.getElementById("edit_persp_nome").value.trim();
+        p.ordem = Number(document.getElementById("edit_persp_ordem").value) || 1;
+        p.descricao = document.getElementById("edit_persp_desc").value.trim();
+        DemoEngine.saveDB(db);
+        DemoEngine.showToast("Perspectiva atualizada!", "success");
+    }
+    closeEditPerspectivaModal();
+    renderPerspectivas();
+}
+
+function togglePersp(id) {
+    const db = DemoEngine.loadDB();
+    const p = db.perspectivas.find(x => x.id === id);
+    if (p) { p.ativo = !p.ativo; DemoEngine.saveDB(db); renderPerspectivas(); }
+}
+
+function excluirPersp(id) {
+    if (!confirm("Excluir esta perspectiva do BSC?")) return;
+    const db = DemoEngine.loadDB();
+    db.perspectivas = db.perspectivas.filter(x => x.id !== id);
+    DemoEngine.saveDB(db);
+    DemoEngine.showToast("Perspectiva removida.", "warning");
+    renderPerspectivas();
+}
+
+document.addEventListener("DOMContentLoaded", renderPerspectivas);
+</script>
+</body>
+</html>

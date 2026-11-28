@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método BSC - Gestão Estratégica (Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        metodobsc: {
+                            navy: '#0A192F',
+                            navyLight: '#172A45',
+                            gold: '#D4AF37',
+                            goldHover: '#B59226',
+                            royal: '#1E40AF',
+                            lightBg: '#F3F4F6'
+                        },
+                        brand: {
+                            50: '#F4F7FF',
+                            100: '#E4ECFF',
+                            500: '#0A192F',
+                            600: '#172A45',
+                            700: '#061020',
+                            accent: '#D4AF37'
+                        }
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-outfit min-h-screen flex flex-col antialiased animate-fade-in">
+
+    <div class="md:hidden flex items-center justify-between p-4 bg-metodobsc-navy text-white border-b border-slate-700 no-print">
+        <span class="text-lg font-bold text-metodobsc-gold">MÉTODO BSC Estratégia</span>
+        <button id="sidebarToggle" class="p-2 text-white rounded-lg hover:bg-slate-800">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-metodobsc-navy text-white border-r border-slate-800 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between no-print">
+        <div class="flex flex-col h-full">
+            <div class="h-16 flex items-center px-6 border-b border-slate-800 shrink-0">
+                <i class="fas fa-chart-line text-metodobsc-gold text-2xl mr-3"></i>
+                <h1 class="text-xl font-bold tracking-wide text-white">MÉTODO <span class="text-metodobsc-gold">BSC</span></h1>
+            </div>
+            <nav class="p-4 space-y-4 flex-1 overflow-y-auto custom-sidebar-scrollbar">
+                <div class="space-y-1">
+                    <span class="px-3 text-[10px] font-bold text-metodobsc-gold uppercase tracking-wider block">Início</span>
+                    <a href="../../index.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-home w-4 mr-2.5 text-metodobsc-gold"></i> Página Inicial
+                    </a>
+                    <a href="../dashboard/index.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-chart-pie w-4 mr-2.5 text-metodobsc-gold"></i> Painel Estratégico
+                    </a>
+                    <a href="../estrategia/mapa_estrategico.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-project-diagram w-4 mr-2.5 text-slate-400"></i> Mapa Estratégico
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60 admin-only">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Estrutura Organizacional</span>
+                    <a href="../cadastros/setores.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-building w-4 mr-2.5 text-slate-400"></i> Setores
+                    </a>
+                    <a href="../cadastros/usuarios.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-user-tie w-4 mr-2.5 text-slate-400"></i> Gestores/Responsáveis
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Monitoramento Estratégico</span>
+                    <a href="../dashboard/tempestividade.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-clock w-4 mr-2.5 text-slate-400"></i> Desempenho dos Indicadores
+                    </a>
+                    <a href="../dashboard/desempenho_planos.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tasks w-4 mr-2.5 text-metodobsc-gold"></i> Desempenho dos Planos
+                    </a>
+                    <a href="../dashboard/serie_historica.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-history w-4 mr-2.5 text-slate-400"></i> Série Histórica
+                    </a>
+                    <a href="../dashboard/pontos_atencao.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-exclamation-triangle w-4 mr-2.5 text-slate-400"></i> Pontos de Atenção
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Execução</span>
+                    <a href="../cadastros/planos_acao.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tasks w-4 mr-2.5 text-slate-400"></i> Planos de Ação 5W2H
+                    </a>
+                    <a href="../relatorios/exportar.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-file-export w-4 mr-2.5 text-slate-400"></i> Central de Exportação
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Configuração Estratégica</span>
+                    <a href="../cadastros/perspectivas.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-layer-group w-4 mr-2.5 text-slate-400"></i> Perspectivas BSC
+                    </a>
+                    <a href="../cadastros/objetivos.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-bullseye w-4 mr-2.5 text-slate-400"></i> Objetivos Estratégicos
+                    </a>
+                    <a href="../cadastros/indicadores.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-tachometer-alt w-4 mr-2.5 text-slate-400"></i> Indicadores
+                    </a>
+                    <a href="../cadastros/metas.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-crosshairs w-4 mr-2.5 text-slate-400"></i> Metas
+                    </a>
+                </div>
+                <div class="space-y-1 pt-1 border-t border-slate-800/60 admin-only">
+                    <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Administração</span>
+                    <a href="../cadastros/usuarios.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-users w-4 mr-2.5 text-slate-400"></i> Usuários
+                    </a>
+                    <a href="../cadastros/perfis_permissoes.html" class="flex items-center px-3 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-metodobsc-navyLight transition">
+                        <i class="fas fa-user-shield w-4 mr-2.5 text-slate-400"></i> Perfis/Permissões
+                    </a>
+                </div>
+                <div class="pt-2 border-t border-slate-800/80">
+                    <a href="../auth/login.html" class="flex items-center px-3 py-2 text-xs font-medium text-rose-400 rounded-lg hover:bg-rose-950/40 transition">
+                        <i class="fas fa-sign-out-alt w-4 mr-2.5"></i> Sair do Sistema
+                    </a>
+                </div>
+            </nav>
+            <div class="p-4 border-t border-slate-800/50 shrink-0">
+                <span class="text-[10px] text-slate-500 block text-center uppercase tracking-widest font-semibold">Gestão Estratégica MÉTODO BSC</span>
+            </div>
+        </div>
+    </aside>
+    <div class="flex-1 flex flex-col md:pl-64 min-w-0">
+        <header class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-6 sticky top-0 z-30 no-print">
+            <div class="flex items-center space-x-4">
+                <span class="text-sm font-bold text-metodobsc-navy dark:text-metodobsc-gold uppercase tracking-wider">Método Consultoria (MÉTODO BSC)</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition" title="Alternar Tema">
+                    <i id="themeIcon" class="fas fa-sun text-metodobsc-gold"></i>
+                </button>
+                <a href="../dashboard/aprovacoes.html" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 relative admin-only" title="Aprovações Pendentes">
+                    <i class="fas fa-bell text-slate-600 dark:text-slate-300"></i>
+                    <span id="headerNotifBadge" class="absolute top-1 right-1 flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                </a>
+                <a href="../auth/perfil.html" class="flex items-center space-x-3 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                    <div id="headerUserInitials" class="h-8 w-8 rounded-full bg-metodobsc-navy text-metodobsc-gold flex items-center justify-center font-bold text-xs border border-metodobsc-gold">DR</div>
+                    <span id="headerUserName" class="text-sm font-medium text-slate-700 dark:text-slate-200 hidden sm:inline">Dra. Helena Vasconcelos</span>
+                </a>
+            </div>
+        </header>
+        <main class="flex-1 p-6 max-w-7xl w-full mx-auto">
+            <div id="flashContainer"></div>
+
+<div class="space-y-6 animate-fade-in">
+    <div class="border-b border-slate-200 dark:border-slate-700 pb-4">
+        <span class="text-xs font-bold text-metodobsc-gold uppercase tracking-wider block">Monitoramento Estratégico</span>
+        <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white">Desempenho e Tempestividade dos Indicadores</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Controle de cadência de atualização, prazos de vencimento por ciclo e última medição registrada</p>
+    </div>
+
+    <div id="cardsTempestividade" class="grid grid-cols-1 sm:grid-cols-4 gap-4"></div>
+
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <select id="tempSetor" onchange="renderTempestividade()" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-700 text-xs">
+            <option value="">Todos os Setores</option>
+        </select>
+        <select id="tempPeriodicidade" onchange="renderTempestividade()" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-700 text-xs">
+            <option value="">Todas as Periodicidades</option>
+            <option value="Mensal">Mensal</option>
+            <option value="Trimestral">Trimestral</option>
+            <option value="Semestral">Semestral</option>
+            <option value="Anual">Anual</option>
+        </select>
+        <select id="tempStatus" onchange="renderTempestividade()" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-700 text-xs">
+            <option value="">Todos os Status de Cadência</option>
+            <option value="Em Dia">Em Dia</option>
+            <option value="Próximo do Vencimento">Próximo do Vencimento</option>
+            <option value="Em Atraso">Em Atraso</option>
+            <option value="Sem Medição">Sem Medição</option>
+        </select>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-700/50 text-slate-500 dark:text-slate-300 uppercase font-semibold">
+                    <tr>
+                        <th class="p-3">Indicador / Setor</th>
+                        <th class="p-3 text-center">Ciclo</th>
+                        <th class="p-3 text-center">Última Apuração</th>
+                        <th class="p-3 text-center">Último Valor</th>
+                        <th class="p-3 text-center">Próximo Vencimento</th>
+                        <th class="p-3 text-center">Status Cadência</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyTempestividade" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+    <script src="../../assets/js/demo-data.js"></script>
+    <script src="../../assets/js/demo-engine.js"></script>
+    <script src="../../assets/js/main.js"></script>
+
+<script>
+function renderTempestividade() {
+    const db = DemoEngine.loadDB();
+    const selSetor = document.getElementById("tempSetor");
+    if (selSetor.options.length <= 1) {
+        selSetor.innerHTML = '<option value="">Todos os Setores</option>' + db.setores.filter(s=>s.ativo).map(s => `<option value="${s.id}">${s.nome}</option>`).join("");
+    }
+    const fSetor = Number(selSetor.value) || null;
+    const fPer = document.getElementById("tempPeriodicidade").value;
+    const fSt = document.getElementById("tempStatus").value;
+
+    const diasCiclo = { Mensal: 35, Trimestral: 95, Semestral: 185, Anual: 370 };
+    const hoje = new Date();
+
+    let lista = db.indicadores.filter(ind => {
+        if (fSetor && ind.setor_id !== fSetor) return false;
+        if (fPer && ind.periodicidade !== fPer) return false;
+        return true;
+    }).map(ind => {
+        const aps = db.apuracoes.filter(a => a.indicador_id === ind.id).sort((a,b) => b.data_referencia.localeCompare(a.data_referencia));
+        const ult = aps[0] || null;
+        const limite = diasCiclo[ind.periodicidade] || 35;
+        let status = "Sem Medição", badge = "bg-rose-500/20 text-rose-400", proxStr = "--", ultStr = "--", valStr = "--";
+        if (ult) {
+            const dUlt = new Date(ult.data_referencia + "T00:00:00");
+            const dProx = new Date(dUlt.getTime() + limite * 86400000);
+            const diffDias = Math.round((dProx - hoje) / 86400000);
+            ultStr = DemoEngine.formatDateBR(ult.data_referencia);
+            proxStr = DemoEngine.formatDateBR(dProx.toISOString().slice(0,10));
+            valStr = `${DemoEngine.formatBR(ult.valor_realizado)} ${ind.unidade_medida}`;
+            if (diffDias < 0) { status = "Em Atraso"; badge = "bg-rose-500/20 text-rose-400"; }
+            else if (diffDias <= 10) { status = "Próximo do Vencimento"; badge = "bg-amber-500/20 text-amber-400"; }
+            else { status = "Em Dia"; badge = "bg-emerald-500/20 text-emerald-400"; }
+        }
+        const setor = db.setores.find(s => s.id === ind.setor_id);
+        return { ind, setor: setor ? setor.nome : "N/I", status, badge, proxStr, ultStr, valStr };
+    });
+
+    const emDia = lista.filter(x => x.status === "Em Dia").length;
+    const alerta = lista.filter(x => x.status === "Próximo do Vencimento").length;
+    const atraso = lista.filter(x => x.status === "Em Atraso" || x.status === "Sem Medição").length;
+
+    document.getElementById("cardsTempestividade").innerHTML = `
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Total Monitorado</span>
+            <span class="text-2xl font-extrabold text-slate-800 dark:text-white">${lista.length}</span>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] font-bold uppercase text-emerald-400 block">Em Dia</span>
+            <span class="text-2xl font-extrabold text-emerald-500">${emDia}</span>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] font-bold uppercase text-amber-400 block">Próximo Vencimento</span>
+            <span class="text-2xl font-extrabold text-amber-500">${alerta}</span>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] font-bold uppercase text-rose-400 block">Em Atraso / Sem Medição</span>
+            <span class="text-2xl font-extrabold text-rose-500">${atraso}</span>
+        </div>
+    `;
+
+    if (fSt) lista = lista.filter(x => x.status === fSt);
+
+    document.getElementById("tbodyTempestividade").innerHTML = lista.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+            <td class="p-3">
+                <a href="../cadastros/ficha_indicador.html?id=${item.ind.id}" class="font-bold text-slate-800 dark:text-white hover:text-metodobsc-gold">${item.ind.nome}</a>
+                <div class="text-[10px] text-slate-400">${item.setor}</div>
+            </td>
+            <td class="p-3 text-center font-semibold text-metodobsc-gold">${item.ind.periodicidade}</td>
+            <td class="p-3 text-center font-mono">${item.ultStr}</td>
+            <td class="p-3 text-center font-mono font-bold">${item.valStr}</td>
+            <td class="p-3 text-center font-mono">${item.proxStr}</td>
+            <td class="p-3 text-center"><span class="px-2.5 py-0.5 rounded-full font-bold ${item.badge}">${item.status}</span></td>
+        </tr>
+    `).join("") || '<tr><td colspan="6" class="p-6 text-center text-slate-400">Nenhum indicador encontrado para os filtros aplicados.</td></tr>';
+}
+document.addEventListener("DOMContentLoaded", renderTempestividade);
+</script>
+</body>
+</html>

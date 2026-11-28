@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MÉTODO BSC - Alteração de Senha (Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        metodobsc: { navy: '#0A192F', gold: '#D4AF37', goldHover: '#B59226' }
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 font-outfit min-h-screen flex flex-col antialiased">
+    <div class="flex-1 flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-8 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-amber-500 text-white mb-2 shadow-lg shadow-amber-500/30">
+                        <i class="fas fa-key text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Nova Senha Obrigatória</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Simulação da tela de primeiro acesso com senha provisória.</p>
+                </div>
+                <form onsubmit="salvarSenhaDemo(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Nova Senha</label>
+                        <input type="password" required minlength="6" value="12345678" class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white focus:ring-2 focus:ring-metodobsc-gold focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Confirmar Nova Senha</label>
+                        <input type="password" required minlength="6" value="12345678" class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-white focus:ring-2 focus:ring-metodobsc-gold focus:outline-none transition text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-metodobsc-gold hover:bg-metodobsc-goldHover text-metodobsc-navy font-bold rounded-lg shadow-md transition text-sm">
+                        Salvar e Acessar Painel
+                    </button>
+                </form>
+                <div class="text-center">
+                    <a href="../../index.html" class="text-xs text-slate-400 hover:underline">Voltar à Página Inicial</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../../assets/js/demo-data.js"></script>
+    <script src="../../assets/js/demo-engine.js"></script>
+    <script>
+        function salvarSenhaDemo(e) {
+            e.preventDefault();
+            window.location.href = "../dashboard/index.html";
+        }
+    </script>
+</body>
+</html>

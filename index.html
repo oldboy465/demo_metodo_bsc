@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método BSC — Demonstração Interativa de Gestão Estratégica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        metodobsc: {
+                            navy: '#0A192F',
+                            navyLight: '#172A45',
+                            gold: '#D4AF37',
+                            goldHover: '#B59226',
+                            royal: '#1E40AF',
+                            lightBg: '#F3F4F6'
+                        }
+                    },
+                    fontFamily: { outfit: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="bg-metodobsc-navy text-slate-100 font-outfit min-h-screen flex flex-col antialiased">
+    <div class="flex-1 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-metodobsc-royal/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-metodobsc-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl w-full relative z-10 space-y-8 animate-fade-in">
+            <div class="text-center space-y-3">
+                <div class="inline-flex items-center justify-center h-20 w-20 rounded-2xl bg-slate-900 border-2 border-metodobsc-gold text-metodobsc-gold shadow-xl shadow-metodobsc-gold/20 mb-2">
+                    <i class="fas fa-chart-line text-3xl"></i>
+                </div>
+                <div class="inline-block px-3 py-1 rounded-full bg-metodobsc-gold/15 border border-metodobsc-gold/40 text-metodobsc-gold text-xs font-bold uppercase tracking-widest">
+                    Método Consultoria • Balanced Scorecard & PDA 5W2H
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                    Sistema de Gestão Estratégica <span class="text-metodobsc-gold">MÉTODO BSC</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+                    Explore todas as telas, dashboards executivos, mapas estratégicos, matriz de indicadores e planos de ação 5W2H sem necessidade de senha.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <a href="./pages/dashboard/index.html" class="group bg-slate-900/90 hover:bg-slate-800/95 border border-metodobsc-gold/40 hover:border-metodobsc-gold rounded-2xl p-6 shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="h-12 w-12 rounded-xl bg-metodobsc-gold/20 text-metodobsc-gold flex items-center justify-center text-xl">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white group-hover:text-metodobsc-gold transition">Painel Estratégico</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Visão consolidada da maturidade BSC, série temporal, radar das 4 perspectivas, filtros encadeados e mini-gráficos por indicador.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-metodobsc-gold">
+                        <span>Acessar Painel</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </a>
+
+                <a href="./pages/estrategia/mapa_estrategico.html" class="group bg-slate-900/90 hover:bg-slate-800/95 border border-slate-700 hover:border-metodobsc-gold rounded-2xl p-6 shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="h-12 w-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white group-hover:text-metodobsc-gold transition">Mapa Estratégico BSC</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Arquitetura em cascata das perspectivas Financeira, Clientes, Processos Internos e Aprendizado com objetivos SMART e metas.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-sky-400 group-hover:text-metodobsc-gold">
+                        <span>Explorar Mapa</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </a>
+
+                <a href="./pages/cadastros/planos_acao.html" class="group bg-slate-900/90 hover:bg-slate-800/95 border border-slate-700 hover:border-metodobsc-gold rounded-2xl p-6 shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="h-12 w-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white group-hover:text-metodobsc-gold transition">Planos de Ação (PDA)</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Gestão 5W2H com cronograma obrigatório de etapas, histórico de reagendamentos, status automático e fichas técnicas imprimíveis.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-400 group-hover:text-metodobsc-gold">
+                        <span>Gerenciar Planos</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Acesso Rápido a Todos os Módulos da Demonstração</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                    <a href="./pages/cadastros/indicadores.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-tachometer-alt text-metodobsc-gold"></i> Indicadores & Matriz</a>
+                    <a href="./pages/cadastros/metas.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-crosshairs text-metodobsc-gold"></i> Calibração de Metas</a>
+                    <a href="./pages/dashboard/tempestividade.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-clock text-metodobsc-gold"></i> Tempestividade</a>
+                    <a href="./pages/dashboard/desempenho_planos.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-chart-bar text-metodobsc-gold"></i> Desempenho Planos</a>
+                    <a href="./pages/dashboard/serie_historica.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-history text-metodobsc-gold"></i> Série Histórica</a>
+                    <a href="./pages/dashboard/pontos_atencao.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-exclamation-triangle text-amber-400"></i> Pontos de Atenção</a>
+                    <a href="./pages/dashboard/aprovacoes.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-check-double text-emerald-400"></i> Central de Aprovações</a>
+                    <a href="./pages/relatorios/exportar.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center gap-2"><i class="fas fa-file-export text-sky-400"></i> Exportar Relatórios</a>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+                <a href="./pages/auth/login.html" class="hover:text-metodobsc-gold underline"><i class="fas fa-sign-in-alt mr-1"></i> Visualizar Tela de Login Institucional (Demo)</a>
+                <span>•</span>
+                <a href="./pages/auth/forcar_troca.html" class="hover:text-metodobsc-gold underline"><i class="fas fa-key mr-1"></i> Visualizar Tela de Troca de Senha</a>
+            </div>
+        </div>
+    </div>
+    <script src="./assets/js/demo-data.js"></script>
+    <script src="./assets/js/demo-engine.js"></script>
+</body>
+</html>

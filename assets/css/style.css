@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+:root {
+    --metodobsc-navy: #0A192F;
+    --metodobsc-navy-light: #172A45;
+    --metodobsc-gold: #D4AF37;
+    --metodobsc-gold-hover: #B59226;
+    --metodobsc-royal: #1E40AF;
+    --metodobsc-light-bg: #F3F4F6;
+    --metodobsc-card-light: #FFFFFF;
+    --bg-main: var(--metodobsc-light-bg);
+    --bg-card: var(--metodobsc-card-light);
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --brand-primary: var(--metodobsc-navy);
+    --brand-hover: #172A45;
+    --brand-accent: var(--metodobsc-gold);
+    --brand-royal: var(--metodobsc-royal);
+}
+.dark {
+    --bg-main: #0B132B;
+    --bg-card: #1C2541;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #334155;
+    --brand-primary: var(--metodobsc-gold);
+    --brand-hover: var(--metodobsc-gold-hover);
+    --brand-accent: var(--metodobsc-gold);
+    --brand-royal: #3B82F6;
+}
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+.card-theme {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+.animate-fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-fade-in-down {
+    animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.bg-metodobsc-navy { background-color: #0A192F !important; }
+.text-metodobsc-gold { color: #D4AF37 !important; }
+.bg-metodobsc-gold { background-color: #D4AF37 !important; }
+.border-metodobsc-gold { border-color: #D4AF37 !important; }
+.hover\:bg-metodobsc-gold-hover:hover { background-color: #B59226 !important; }
+.custom-sidebar-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-sidebar-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(212, 175, 55, 0.2);
+    border-radius: 4px;
+}
+.custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(212, 175, 55, 0.5);
+}
+* {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media print {
+    .no-print, #sidebar, header, #demoTopBanner { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .md\:pl-64 { padding-left: 0 !important; }
+}
